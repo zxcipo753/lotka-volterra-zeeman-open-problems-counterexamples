@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "resource_type": {"id": "publication-preprint"},
+    "title": "Three geometric thresholds for competitive Lotka–Volterra carrying simplices: Counterexamples to Questions 4.6 and 4.7 of Zeeman and Zeeman",
+    "version": "v1.0.0",
+    "publication_date": "2026-12-18",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Wu, Peiwei",
+          "given_name": "Peiwei",
+          "family_name": "Wu",
+          "identifiers": [{"scheme": "orcid", "identifier": "0009-0008-3096-1669"}]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Peng, Qian",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [{"scheme": "orcid", "identifier": "0009-0009-2486-2485"}]
+        },
+        "affiliations": []
+      }
+    ],
+    "description": "Manuscript and exact arithmetic certificates separating global shape, tangent support and local curvature in competitive Lotka–Volterra systems in every fixed dimension at least three. In dimension three the examples answer Questions 4.6 and 4.7 of Zeeman and Zeeman negatively in both orientations. Corresponding author: Qian Peng (qianpeng@student.unimelb.edu.au)."
+  }
+}

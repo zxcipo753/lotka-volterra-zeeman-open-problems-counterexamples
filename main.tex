@@ -1,0 +1,680 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[textwidth=6.25in,textheight=8.75in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Three geometric thresholds for competitive Lotka--Volterra carrying simplices},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Counterexamples to Questions 4.6 and 4.7 of Zeeman and Zeeman}}
+\newtheorem*{counterexamples}{Theorem A}
+\newtheorem*{separation}{Theorem B}
+\newtheorem*{axial}{Theorem C}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dsh}{d_{\mathrm{shape}}}
+\newcommand{\dsu}{d_{\mathrm{support}}}
+\newcommand{\dlo}{d_{\mathrm{local}}}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\Jcal}{\mathcal J}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+
+\title{Three geometric thresholds for competitive\\
+Lotka--Volterra carrying simplices\\[.4em]
+\large Counterexamples to Questions 4.6 and 4.7 of Zeeman and Zeeman}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In every fixed dimension $n\ge3$, a single shear in a competitive Lotka--Volterra system separates three properties of its carrying simplex: strict shape in the sense of open chords, support by the tangent plane at coexistence, and definite curvature there. The first degeneracy occurs at a vertex, the next contact in the interior of a facet, and the last degeneracy at coexistence itself. Measured from the moving threshold for the instantaneous quadratic form, the last two parameter displacements have limiting ratio $1:4$. Between them, all proper faces and a neighborhood of coexistence have the same strict curvature. Every nonzero boundary equilibrium lies strictly on the predicted side of the tangent plane, yet the plane cuts the relative interior of the surface. Both orientations occur. In dimension three this answers both questions of Zeeman and Zeeman negatively. We give exact rational examples, compare two tunings of Baigent's Example~5, and give a second construction with an explicit parameter range in every dimension.
+\end{abstract}
+
+\section{Shape, support and local curvature}\label{sec:intro}
+
+Can the curvature signs of the three edges of a carrying simplex decide whether its tangent plane at coexistence supports it? Zeeman and Zeeman asked two related questions for three competing species with a strictly positive equilibrium $p$ \cite[p.~721]{ZZ}. If all edges are convex (respectively, concave), must the entire surface have that shape (Question~4.6)? Must it lie to one side of its tangent plane at $p$ (Question~4.7)? The answers are no, even if the curvature at $p$ agrees strictly with the edges. The main point of this paper is to locate, in a single family in each dimension, where the three tests cease to agree.
+
+We use the closed orthant $\R^n_+$ and the unit-growth subfamily
+\begin{equation}\label{eq:lv}
+ \dot x_i=x_i(1-(Ax)_i),\qquad A=J+\eps B,\qquad J=\one\one^T,
+\end{equation}
+where every entry of $A$ is strictly positive. Unit growth is a choice of examples, not a reduction for arbitrary growth rates. The carrying simplex $\Sigma$ is the relative boundary of the backward basin of the origin. It meets each nonzero ray once. Write $G$ for its homogeneous gauge of degree one: $x/G(x)\in\Sigma$ for $x\ne0$, and $G(0)=0$. Section~\ref{sec:graph} proves these facts directly in our regime. A face with support $I$ is the closed intersection of $\Sigma$ with the coordinate orthant on $I$; its dimension is $|I|-1$. Relative interior means that all coordinates in the indicated support are positive. An edge has dimension one.
+
+In the convention of \cite[Definition~4.4, p.~720]{ZZ}, for every distinct $x,y\in\Sigma$ and every $0<t<1$ the value
+\[
+ G((1-t)x+ty)
+\]
+must be strictly less than one for convexity, equal to one for flatness, and strictly greater than one for concavity. Indeed $G<1$ and $G>1$ distinguish the two complementary components, the first containing the origin. We use the same test within faces. Convexity of the closed region bounded by the graph and the coordinate planes alone would not give the strict test.
+
+At $p\gg0$ let $h=DG(p)^T$, so $h^Tp=1$. Write $H(x)=h^Tx-1$ for the signed height and $s=\sgn\eps$ for the orientation. The tangent plane is $H=0$. In the orientation $s$, \emph{closed support} means $sH\le0$ on $\Sigma$; \emph{strict support} requires $sH<0$ off $p$. A second contact prevents the latter, the geometric hypothesis used in \cite[Theorem~4.3]{ZZ}. A \emph{crossing} requires both strict signs. Our conventions are
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$s$ & Shape & Transverse $D^2G$ & Open chord & Predicted height off $p$\\
+\midrule
+$+1$ & convex & positive definite & $G<1$ & $H<0$\\
+$-1$ & concave & negative definite & $G>1$ & $H>0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}[From curvature to chords]\label{lem:chord}
+If $sD^2G$ is positive definite transverse to the rays on a face, in its coordinate span, that face has the indicated strict shape. Degeneracy confined to vertex rays does not change this conclusion. The global chord test implies closed support at every differentiable positive point.
+\end{lemma}
+\begin{proof}
+Euler's identity gives $D^2G(x)x=0$ and $D^2G(cx)=c^{-1}D^2G(x)$ for $c>0$. Thus projection along the ray identifies any two transverse restrictions up to congruence and positive scale. Distinct level-one points lie on distinct rays. The chord direction is nowhere radial on the segment, whose interior has the union of the endpoint supports and hence cannot meet a vertex ray. The second derivative of $sG$ is strictly positive along the open segment. Continuity at the endpoints gives the claim even for endpoints on smaller faces. The same proof works in a convex neighborhood on an affine section: radial projection of the chord traces the segment of projected endpoints. Finally, differentiate the chord inequality at $p$ towards $x\in\Sigma$ to get $sDG(p)(x-p)=sH(x)\le0$.
+\end{proof}
+
+In particular, crossing excludes either global shape, even with weak inequalities. We use the following shear, whose exceptional entry is in the last row of the first column:
+\begin{equation}\label{eq:shear}
+ m=n-2,\qquad B=I-d e_ne_1^T,\qquad
+ d(q)=\frac{2n+q\eps^2}{m+4\eps},\qquad q_* = \frac{15(n-1)}{n^2}.
+\end{equation}
+
+\begin{counterexamples}[Simultaneous counterexamples]
+For every fixed $n\ge3$, set $d=d(q_*)$. For both signs of sufficiently small nonzero $\eps$, the system has a unique equilibrium on each nonempty support and a $C^2$ carrying simplex. On every positive-dimensional proper face, $sD^2G$ is positive definite transversely everywhere. The same is true for the full surface in a neighborhood of $p$. Yet the relative interior of $\Sigma$ meets both open half-spaces of $T_p\Sigma$. In fact $sH<0$ at every nonzero boundary equilibrium, while $sH>0$ somewhere in the relative interior of the facet $x_1=0$. Rational $\eps$ gives rational coefficients.
+\end{counterexamples}
+
+The examples in dimensions three and four at $\eps=\pm 10^{-4}$ are certified separately in Section~\ref{sec:finite}; they require no estimate of an asymptotic cutoff. In four dimensions all four two-dimensional faces, as well as the six edges, pass the strict test.
+
+\begin{separation}[Three transitions]
+Fix $n\ge3$ and put
+\[
+ d_0=2n/m,\qquad K_0=m(2+d_0)=4(n-1),\qquad N_0=n+d_0=n^2/m.
+\]
+There is a fixed interval about $d_0$ and a bound $\eps_0>0$, both depending on $n$, with the following properties. For $0<|\eps|<\eps_0$ let $d$ vary freely in this interval in \eqref{eq:shear}. All proper faces retain their strict curvature in the indicated orientation, and there are unique thresholds in the interval satisfying
+\begin{equation}\label{eq:order}
+\begin{gathered}
+ \dsh < d(0) < \dsu=d(q_g) < \dlo=d(q_\ell),\\
+ q_g=K_0/n^2+O(|\eps|),\qquad q_\ell=4K_0/n^2+O(|\eps|).
+\end{gathered}
+\end{equation}
+\begin{enumerate}
+\item The strict chord property holds exactly for $d\le\dsh$. The full transverse form is definite below this value. At equality it degenerates only at vertex $n$ for $\eps>0$ and vertex $1$ for $\eps<0$. Above it there are indefinite forms in the relative interior.
+\item Closed support holds exactly for $d\le\dsu$ and strict support exactly for $d<\dsu$. At equality precisely one other contact occurs, interior to the facet $x_1=0$. Above it there is crossing.
+\item At $p$ the transverse form has the indicated definite sign exactly for $d<\dlo$. At equality its nullity is one, but both signs of height already occur arbitrarily close to $p$. Above it the form is indefinite.
+\end{enumerate}
+\end{separation}
+
+The reference $d(0)$ is the zero of the instantaneous forcing determinant in a two-dimensional subspace. In particular
+\[
+ \frac{\dlo-d(0)}{\dsu-d(0)}\longrightarrow 4,
+ \qquad \frac{\dlo}{\dsu}\longrightarrow 1.
+\]
+The factor four concerns centered displacements in this shear, not a universal constant for competition systems. The proof reduces the support question to a normalized minimum. The displacement of a nearly null direction over a backward orbit has a variance term that is four times larger at $p$ than at the minimizing facet. A different calculation puts the first loss of curvature at a vertex.
+
+\paragraph{Relation to earlier work.}
+The planar curvature problem has a substantial history \cite{ZZ94,Tineo,Bplanar}. Generic determination by the actual edges \cite{ZZ02} is different from determination by their curvature signs. Zeeman and Zeeman \cite[p.~721]{ZZ} point to a three-dimensional example without coexistence \cite[Counterexample~6.1]{ZZ02} and credit Hofbauer with four-dimensional edge-only failures. Neither is the strengthened premise here. We answer questions, not a stability theorem with a support hypothesis.
+
+There is important overlap even for the strengthened premise. Baigent's two-parameter family \cite[author text, Example~5, p.~24]{B} contains both an elementary saddle example and, with finer tuning, the entire three-dimensional conjunction in Theorem~A. We prove this in Section~\ref{sec:baigent}. The family is not new; the tunings and certificates are separate calculations. The main distinction here is the separation of three thresholds in every fixed dimension, with locations, equality cases and a crossing missed by all boundary equilibria. Section~\ref{sec:axial} also gives a shorter construction with an explicit parameter bound if the boundary-equilibrium requirement is dropped.
+
+\section{The radial graph and a uniform curvature estimate}\label{sec:graph}
+
+Write $R=\one^Tx$, $y=x/R\in\Delta=\{y\ge0:\one^Ty=1\}$, and
+\[
+ Q(y)=y^TBy,\qquad F_i(y)=y_i\bigl(Q(y)-(By)_i\bigr).
+\]
+In angular time $d\tau=R\,dt$ the equations are
+\[
+ y'=\eps F(y),\qquad R'=1-(1+\eps Q(y))R.
+\]
+Put $M=\max_{ij}|B_{ij}|$, $\delta=|\eps|M\le1/100$. The angular flow is complete on the compact simplex and preserves every support. Let $\phi_t$ denote its backward flow. The bounded complete radial solution, denoted by $R(y)$ at the current direction, is
+\begin{equation}\label{eq:radial}
+ R(y)=\int_0^\infty e^{-t-\eps I_t(y)}\,dt,\qquad
+ I_t(y)=\int_0^t Q(\phi_u(y))\,du,\qquad G(y)=1/R(y).
+\end{equation}
+This is the integral of Baigent and Ching \cite[formula (14), p.~192]{BC} after clock reversal and $y^TAy=1+\eps Q$. Their Theorem~4.1 on p.~193 gives the continuous radial graph in arbitrary dimension for strictly copositive interactions. We include the identification for our setting, and derive the quantitative differentiability needed here.
+
+Variation of constants gives \eqref{eq:radial} because the damping is at least $1-\delta$. The graph is continuous, invariant and between radii $(1+\delta)^{-1}$ and $(1-\delta)^{-1}$. Any difference of radii over the same angular orbit grows at least exponentially backwards in magnitude. A negative initial difference therefore brings the smaller radius to zero at a finite backward angular time. There $R'=1$, so $dt=d\tau/R$ has a logarithmically divergent integral and the original orbit tends to the origin backwards. A positive difference grows backwards and cannot belong to that basin. The graph itself stays away from zero. Thus the relative basin boundary is exactly this graph, the classical carrying simplex in this setting \cite{H,ZZ}.
+
+Attraction in a shared angular clock does not itself identify physical times. Logistic comparison in the original time bounds positive radii above and away from zero after a transient and gives $\tau\to\infty$ forward. The radial difference is then exponentially small in $\tau$, so the difference of reciprocal radii is integrable. The two physical clocks differ by a limiting constant. Shifting the complete graph orbit by that constant gives same-time asymptotic tracking, since its physical velocity is bounded.
+
+\begin{lemma}[Curvature bound]\label{lem:estimate}
+On $\Delta$, with $\ell^1$ operator norms for sum-zero inputs, the graph is $C^2$ up to the faces and
+\begin{equation}\label{eq:error}
+ \|R^2D^2G-\eps D^2Q\|\le80\delta^2.
+\end{equation}
+On a $j$-coordinate face it suffices for strict curvature that $Q(z)\ge g\|z\|_2^2$ on its sum-zero space with $g>40j|\eps|M^2$ and $\eps\ne0$.
+\end{lemma}
+\begin{proof}
+The product rule gives $|Q|\le M$, $\|DQ\|,\|D^2Q\|\le2M$, $\|DF\|\le5M$ and $\|D^2F\|\le8M$. In the last two bounds the terms in units of $M$ are $2+3$ and $2\cdot3+2$, respectively. The first and second variations $Y_t,Z_t$ of $\phi_t$ obey
+\[
+ \|Y_t\|\le e^{5\delta t},\qquad \|Y_t-I\|\le e^{5\delta t}-1,
+ \qquad \|Z_t\|\le 8\delta t e^{10\delta t}.
+\]
+Indeed the equation for $Z_t$ has forcing at most $8\delta\|Y_t\|^2$. As $D^2Q$ is constant, replacing its two arguments by their images under $Y_t$ costs at most $2M(e^{10\delta t}-1)$. The $DQ\,Z_t$ term costs at most $16M\delta t e^{10\delta t}$. Integration gives
+\[
+ \|DI_t\|\le2Mt e^{5\delta t},\qquad
+ \|D^2I_t-tD^2Q\|\le18M\delta t^2e^{10\delta t}.
+\]
+After weighting these bounds justify two differentiations of \eqref{eq:radial}, with continuous limits of interior derivatives at every face. In the Hessian the squared first derivative, the Hessian error and replacement of $e^{-\eps I_t}$ by one in the leading term together cost at most $(4+18+2)\delta^2t^2e^{-(1-11\delta)t}$ in the integrand. Hence
+\[
+ \|DR\|\le\frac{2\delta}{(1-6\delta)^2},\qquad
+ \|D^2R+\eps D^2Q\|\le\frac{48\delta^2}{(1-11\delta)^3}.
+\]
+Since $R^2D^2G=-D^2R+2DR\otimes DR/R$, the coefficient of $\delta^2$ in \eqref{eq:error} is bounded by
+\[
+ \frac{48}{(1-11\delta)^3}+\frac{8(1+\delta)}{(1-6\delta)^4}<80.
+\]
+Now $D^2Q[z,z]=2Q(z)$ and $\|z\|_1^2\le j\|z\|_2^2$ on the indicated space.
+\end{proof}
+
+In particular the graph is unordered: on $\Delta$ the partials of the homogeneous extension satisfy $\partial_iG=G-R^{-2}DR[e_i-y]\ge1-\delta-4\delta(1+\delta)^2/(1-6\delta)^2>0$. No general higher regularity theorem for carrying simplices is required.
+
+\section{Transport of curvature at coexistence}\label{sec:transport}
+
+Let $D=\diag(p)A$ at a positive equilibrium of \eqref{eq:lv}. The linearized field is $-D$, and $Dp=p$. Invariance of the tangent space $E=\ker h^T$ and $h^Tp=1$ imply $h^TD=h^T$. Positivity and the Perron theorem give $h\gg0$. Take a matrix $V$ with columns a basis of $E$ and write $-DV=VM_T$. Define the quadratic coefficient $C$ by
+\[
+ G(p+Vz)=1+z^TCz+o(\|z\|^2).
+\]
+In particular, the height on this ray is $1/G(p+Vz)-1$. A definite $C$ gives a local side, whereas an indefinite $C$ gives both signs arbitrarily close to $p$.
+
+\begin{lemma}[Transport identity]\label{lem:transport}
+For a $C^2$ radial surface at $p$,
+\begin{equation}\label{eq:tensor}
+ C+M_T^TC+CM_T=F_*,\qquad F_*=\sym\bigl(V^T\diag(h)AV\bigr),
+\end{equation}
+where $\sym L=(L+L^T)/2$.
+\end{lemma}
+\begin{proof}
+The surface point is $p+Vz-pz^TCz+o(\|z\|^2)$. Applying $h^T$ to the vector field there gives $z^T(C-F_*)z+o(\|z\|^2)$. On the other hand, differentiating the surface height using $\dot z=M_Tz+O(\|z\|^2)$ gives $-z^T(M_T^TC+CM_T)z+o(\|z\|^2)$, by the first derivative expansion of the $C^2$ graph. Equating quadratic terms proves the identity.
+\end{proof}
+
+Here $F_*$ is minus the normal velocity form on the tangent plane, as in the geometric approach of \cite[Sections~5--6]{ZZ}. It controls support when definite. Indeed, in the section
+\[
+ S=h^Tx,\qquad u=x/S=p+Vz,\qquad d\sigma=S\,dt,
+\]
+the radial equation is $dS/d\sigma=1-(1+z^TF_*z)S$. The linear terms vanish by $Ap=\one$ and $h^TD=h^T$. The damping $u^T\diag(h)Au$ has a positive minimum on $u\ge0$, $h^Tu=1$. Along any complete graph orbit the bounded solution for $1-S$ therefore integrates $z^TF_*z$ over the past against a strictly positive weight. A nonstationary direction cannot hit $p$ in finite time. Thus semidefinite forcing gives closed support, and definite forcing gives strict support. Crossing requires indefinite forcing. The converse fails on $d(0)<d<\dsu$ below.
+
+\begin{proposition}[A normality obstruction]
+Suppose $\max\operatorname{Re}\operatorname{spec}(D|_E)<1/2$. If $D|_E$ is normal for the inner product with weight $W=\diag(h_i/p_i)$, a definite transverse jet at $p$ implies strict global support in the corresponding orientation. This applies, under the same gap, when $PA$ is symmetric for a positive diagonal $P$.
+\end{proposition}
+\begin{proof}
+Choose a $W$-orthonormal tangent basis and let $L=-M_T$. Since $WD=\diag(h)A$, we have $F_*=\sym L$. Real normal form splits $L$ orthogonally into scalar blocks $a$ and planar blocks $aI$ plus a skew matrix. On each block $C=aI/(1-2a)$ solves \eqref{eq:tensor}, with zero mixed blocks. The solution is unique: all pairwise eigenvalue sums of $L$ have real parts below one, so the linear operator in \eqref{eq:tensor} is invertible by triangularization. Thus definiteness of $C$ implies that of $F_*$ with the same sign. The preceding integral gives strict support. Finally, if $PA=A^TP$, then $(P\one)^TD=p^TPA=(Ap)^TP=\one^TP$. Thus $h=P\one/(\one^TPp)$ and $WD$ is symmetric.
+\end{proof}
+
+\section{The shear: faces, equilibria and the two quadratic forms}\label{sec:algebra}
+
+Return to \eqref{eq:shear}. The diagonal of $A$ is $1+\eps$, its $(n,1)$ entry is $1-d\eps$, and all other entries are one. Write
+\[
+ k_i=1\ (2\le i<n),\quad k_n=1+d,\quad N=n+d,\quad L=N+\eps,
+ \qquad p=(1,k^T)^T/L.
+\]
+Call $2,\ldots,n-1$ the slow indices. Unless otherwise specified, $d$ varies in a sufficiently small fixed neighborhood of $d_0$ and $0<|\eps|$ is sufficiently small for the fixed $n$. The finite systems in Section~\ref{sec:finite} are checked independently.
+
+\subsection{All supports}
+On a support $I$ of size $j$, let $d_I=d$ if $1,n\in I$ and $d_I=0$ otherwise. The equilibrium has weights one, except for $1+d_I$ at index $n$ if present, divided by $j+d_I+\eps$. Indeed $B_{II}$ is an identity minus a square-zero shear, with determinant one, and $B_{II}^{-1}\one$ gives those weights. The rank-one determinant formula gives
+\[
+ \det A_{II}=\eps^{j-1}(j+d_I+\eps).
+\]
+Thus there is exactly one equilibrium on each support, including $p$ on full support. Each is a bounded complete orbit and lies on the graph.
+
+For a sum-zero direction on the face, $Q(z)=\|z\|_2^2-dz_1z_n$. When both exceptional indices are present, use $4z_1z_n\le(z_1+z_n)^2$ and project $e_1+e_n$ onto the sum-zero space; its squared projected norm is $2-4/j$. Lemma~\ref{lem:estimate} with $M=d>1$ therefore gives the sufficient test
+\begin{equation}\label{eq:gap}
+ g_I=1-\frac{d_I(j-2)}{2j}>40j|\eps|d^2.
+\end{equation}
+At $d_0$ every positive-dimensional proper face has $g_I\ge 2/((n-1)(n-2))$. Shrink the fixed neighborhood and then the bound on $|\eps|$. This proves strict curvature and hence the strict chord test on every such face throughout the interval.
+
+\subsection{A ratio chart}
+Take $X=x_1$, $z_i=x_i/x_1-k_i$ for $i>1$ and $d\theta=x_1\,dt$. Subtracting logarithmic derivatives gives
+\begin{equation}\label{eq:ratio}
+ z_i'=-\eps z_i(k_i+z_i),\qquad X'=1-\Bigl(L+\sum_{i>1}z_i\Bigr)X.
+\end{equation}
+In particular the positive ratios are monotone or constant. On the interior of $\Sigma$ they tend to $k_i$ forward for $\eps>0$ and backward for $\eps<0$: in that direction the ratios stay bounded, so the lower bound on total radius gives infinite ratio time. There is no nonconstant interior periodic orbit.
+
+Write $G(1,k+z)=1/X(z)=L+b^Tz+z^TC_z z+o(\|z\|^2)$ on the graph. Its derivative along \eqref{eq:ratio} is $G(L+\sum z_i-G)$. Comparing terms gives
+\begin{equation}\label{eq:jets}
+\begin{aligned}
+ b_i&=\frac L{L-\eps k_i}, & h&=(L-b^Tk,b^T)^T,\\
+ U_{ij}&=(L-\eps k_i)\mathbf{1}_{i=j}-\frac{k_i+k_j}{2},
+ & (C_z)_{ij}&=\frac{\eps b_i b_j}{L}\,\frac{U_{ij}}{L-\eps(k_i+k_j)}.
+\end{aligned}
+\end{equation}
+For the second line, the quadratic numerator before division by $L-\eps(k_i+k_j)$ is $\eps b_i\mathbf{1}_{i=j}+[b_i(1-b_j)+b_j(1-b_i)]/2$; use $1-b_i=-\eps k_i b_i/L$. Homogeneity gives $h_1$ and the factor $L$ between $C_z$ at $Lp$ and the tangent coefficient $C=LC_z$ at $p$ in the basis $e_i-b_i p$, $i>1$. In that basis $D$ acts diagonally by $\eps k_i/L$, and direct projection gives $F_*=(\eps/L)\diag(b)U\diag(b)$, in agreement with \eqref{eq:tensor}. All divisors are positive and $h\to\one$ uniformly on the fixed interval.
+
+For a proper support containing index $1$, the equilibrium height multiplied by $j+d_I+\eps$ is
+\[
+ -\sum_{i\notin I} k_i(b_i-1),\qquad b_i-1=\frac{\eps k_i}{L-\eps k_i}.
+\]
+For $1\notin I$ the corresponding expression is $\eps(\sum_{i\in I} k_i/(L-\eps k_i)-1)$. The sum tends uniformly to a value at most $(N-1)/N<1$. Thus all nonzero boundary equilibria have strict height sign $-s$.
+
+\subsection{The separated determinant tests}
+Set $V_{ij}=U_{ij}/(L-\eps(k_i+k_j))$ entrywise, now using $V$ for this symmetric matrix. Put
+\begin{equation}\label{eq:det}
+\begin{gathered}
+ W_1=N-\eps,\quad W_2=N-(1+d)\eps,\quad W_3=N-(1+2d)\eps,\\
+ K=m(2+d),\qquad D_f=2n-(m+4\eps)d,\qquad D_s=D_f W_2^2+K d^2\eps^2.
+\end{gathered}
+\end{equation}
+Slow contrasts (sum zero, last entry zero) have eigenvalues $N$ and $N/W_1$ for $U$ and $V$ when this space is nontrivial. On vectors $(a,\ldots,a,c)$ the two forms have matrices
+\[
+ \begin{pmatrix}K&-K/2\\-K/2&n-1-d\eps\end{pmatrix},\qquad
+ \begin{pmatrix}K/W_1&-K/(2W_2)\\-K/(2W_2)&(n-1-d\eps)/W_3\end{pmatrix}.
+\]
+As $W_1W_3=W_2^2-d^2\eps^2$, their determinants are respectively
+\[
+ \frac K4 D_f,\qquad \frac K4\frac{D_s}{W_1W_3W_2^2}.
+\]
+Both leading entries are positive. Thus $D_f$ tests the scaled instantaneous form, and $D_s$ tests the scaled transverse jet. The positive correction to $D_f W_2^2$ is a transport effect. A negative $D_f$ alone proves no crossing.
+
+\section{Finite certificates for actual surface heights}\label{sec:finite}
+
+Here $\eps=s/10000$ and $d=d(q_*)$. In Table~\ref{tab:data} the interval concerns the interior ray in \eqref{eq:ray}. Only the system, directions and bounds are asserted to be rational, not the surface radii.
+\begin{table}[htbp]
+\centering
+\caption{Four shear systems. The margin is the minimum left side minus right side of \eqref{eq:gap} over all positive-dimensional proper faces.}\label{tab:data}
+\begin{tabular}{ccrccc}
+\toprule
+$n$ & $s$ & $d$ & Strict faces & Margin & $10^6H/\eps^3$\\
+\midrule
+3 & $+$ & $180000001/30012000$ & 3 convex & $>71/100$ & $(15,16)$\\
+3 & $-$ & $180000001/29988000$ & 3 concave & $>71/100$ & $(15,16)$\\
+4 & $+$ & $2560000009/640128000$ & 10 convex & $>14/100$ & $(8,9)$\\
+4 & $-$ & $2560000009/639872000$ & 10 concave & $>14/100$ & $(8,9)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In each row $|\eps|d<1/100$, the displayed margins are strict, and direct substitution in \eqref{eq:det} gives $D_f=-q_*\eps^2<0<D_s$. Thus all proper faces pass Lemma~\ref{lem:chord} and the full transverse curvature has sign $s$ in a neighborhood of $p$. Evaluating the support formulas gives $-H/\eps>13/1000$ for $n=3$ and $>17/1000$ for $n=4$ at every nonzero boundary equilibrium. We give two local chart certificates and a separate calculation on the whole simplex to resolve the remaining signs.
+
+\subsection{Two full-support rays}
+Set all slow displacements in \eqref{eq:ratio} to $a$ and the last to $w$. This slice is invariant. With $k_n=1+d$ define
+\[
+ \mathcal L=-\eps a(1+a)\partial_a-\eps w(k_n+w)\partial_w+(L+ma+w),
+ \qquad \mathcal LX=1.
+\]
+Use $c_{00}=1/L$, zeros at negative indices, and for $1\le i+j\le22$ set
+\begin{equation}\label{eq:barriers}
+\begin{aligned}
+ c_{ij}&=\frac{(m-\eps(i-1))c_{i-1,j}+(1-\eps(j-1))c_{i,j-1}}{L-\eps(i+k_n j)},\\
+ P_D&=\sum_{i+j\le D}(-1)^{i+j}c_{ij}a^iw^j.
+\end{aligned}
+\end{equation}
+Every divisor and coefficient used is positive. Applying $\mathcal L$ to the monomials cancels all degrees through $D$ after subtracting one:
+\[
+ \mathcal LP_D-1=(-1)^D\sum_{i+j=D}c_{ij}a^iw^j\bigl[(m-\eps i)a+(1-\eps j)w\bigr].
+\]
+For $a>0$, $w\ge0$ this gives $P_{21}<X<P_{22}$. For $\eps<0$ the backward characteristic tends to the displacement origin and the past term vanishes by damping at least $L$. For $\eps>0$ a backward pole occurs at finite ratio time. The graph radius is bounded, hence so is $X$, whereas $(-1)^DP_D\to+\infty$: its leading homogeneous part after the sign change is positive on the compact set of nonnegative unit directions. Start at a finite point before reaching the pole with $(-1)^D(P_D-X)>0$. The signed residual preserves this strict inequality forward. No convergence of a formal series is assumed.
+
+Take the ray
+\begin{equation}\label{eq:ray}
+\begin{gathered}
+ a=\frac n{9m},\qquad w=2a\frac{b_2}{b_n}\left(1-\frac{19\eps}{10n}\right),\\
+ x=X(a,w)(1,1+a,\ldots,1+a,k_n+w)^T.
+\end{gathered}
+\end{equation}
+Multiply both bounds by the positive $L+mb_2a+b_n w$ and subtract one. Scaling by $10^6/\eps^3$ and reversing the endpoints when $\eps<0$ gives Table~\ref{tab:data}. At the same $a$ with $w=0$ both height bounds have sign $-s$.
+
+\subsection{A facet crossing}
+On $x_1=0$ the restricted perturbation is the identity. Take the $h$-normalized ray with slow coordinates $(1-c)/(mb_2)$ and last coordinate $c/b_n$, where
+\begin{equation}\label{eq:facet}
+ c=\frac2n\left(1-\frac{m\eps}{n^2}\right).
+\end{equation}
+Divide by its coordinate sum to get $y\in\Delta$, and write $t=y_n$. On this symmetric slice $Q(t)=(1-t)^2/m+t^2$ and $F_n=t(Q-t)$. For $\mathcal T=Q+F_n\partial_t$, the radial equation is $(1+\eps\mathcal T)R=1$, with $\mathcal T t^k=(k+1)t^kQ-kt^{k+1}$. Put $R_7=\sum_{j=0}^7(-\eps)^j\mathcal T^j1$. Then
+\begin{equation}\label{eq:facetbound}
+ (1+\eps\mathcal T)R_7-1=-\eps^8\mathcal T^8 1,\qquad
+ |R-R_7|\le\frac{|\eps|^8}{1-|\eps|}\sum_k|[t^k]\mathcal T^8 1|.
+\end{equation}
+Indeed $0\le t\le1$ and integration of the residual along a complete characteristic has damping at least $1-|\eps|$. Multiplication by $h^Ty$ and subtraction of one put the entire interval strictly on the side $sH>0$ in all four rows. The uniform direction on the same facet has exact point $(0,1,\ldots,1)^T/(n-1+\eps)$ and $sH<0$. Thus even this single facet crosses; its strict signs persist into the relative interior of $\Sigma$.
+
+\subsection{An independent whole-section calculation}\label{sec:full}
+For general $B$ define $P_0=1$ and $P_{j+1}=QP_j+DP_jF$ on $\Delta$, independently of the preceding charts. Represent $P_j$ by a homogeneous polynomial of degree $2j$. A term $c_\alpha y^\alpha$ contributes to $P_{j+1}$ the polynomial
+\[
+ c_\alpha y^\alpha\left[(2j+1)y^TBy-(\one^Ty)\sum_i\alpha_i(By)_i\right].
+\]
+The homogenizing factor is one on $\Delta$ and the field is tangent, so the next derivative is independent of the extension. Put $R_{10}=\sum_{j=0}^{10}(-\eps)^j P_j$. Its absolute residual is $|\eps|^{11}|P_{11}|$. Since $\binom{22}{\alpha}y^\alpha$ are nonnegative weights summing to one, the same damping argument gives, at $x=R(y)y$,
+\begin{equation}\label{eq:bernstein}
+ |H(x)-(h^Ty\,R_{10}(y)-1)|\le
+ \frac{h^Ty\,|\eps|^{11}}{1-\delta}
+ \max_{|\alpha|=22}\frac{|[y^\alpha]P_{11}|}{\binom{22}{\alpha}}.
+\end{equation}
+For the sixteen directions in Table~\ref{tab:boxes} the right side is less than $12\cdot10^{-31}$. In particular the smallest absolute height on the ray \eqref{eq:ray} lies between $8.152\cdot10^{-18}$ and $8.153\cdot10^{-18}$. This scale is one reason to use residuals rather than numerical integration.
+
+\begin{table}[htbp]
+\centering
+\caption{Each entry $k$ denotes the open interval $(k,k+1)$ for the indicated scaled height. The last column is a stationary control on $x_1=0$.}\label{tab:boxes}
+\begin{tabular}{ccrrrr}
+\toprule
+ & & Ray \eqref{eq:ray} & $w=0$ & Facet \eqref{eq:facet} & Uniform facet\\
+$n$ & $s$ & $10^{21}sH$ & $-10^{12}sH$ & $10^{18}sH$ & $-10^9sH$\\
+\midrule
+3 & $+$ & 15555 & 113435 & 30191 & 5554\\
+3 & $-$ & 15172 & 113322 & 30164 & 5556\\
+4 & $+$ & 8254 & 103895 & 16116 & 4165\\
+4 & $-$ & 8152 & 103860 & 16110 & 4167\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Support and the local threshold}\label{sec:support}
+
+We now let $n\ge3$ be arbitrary but fixed. The proof of Theorem~B starts by measuring the height over the equilibrium tangent plane. This puts every contact, including one on a facet, in a single compact section.
+
+\subsection{A signed integral}
+Use $S=h^Tx$, $u=x/S$, $d\sigma=S\,dt$ as in Section~\ref{sec:transport}. From now on $a$ is a vector with indices $2,\ldots,n$. Take the affine coordinates
+\[
+ a_i=b_i(u_i-k_i u_1),\qquad u_1=\frac{1-\sum_{i>1}a_i}{L},
+ \qquad u_i=k_i u_1+a_i/b_i.
+\]
+The domain $u\ge0$ is uniformly bounded because $h\to\one$; $p$ corresponds to $a=0$. In the ratio chart, $a_i=b_i z_i/(L+b^Tz)$ and $d\sigma/d\theta=L+b^Tz$. Differentiating using \eqref{eq:ratio} gives
+\begin{equation}\label{eq:angular}
+\begin{aligned}
+ \frac{da_i}{d\sigma}&=-\eps f_i(a), & f_i(a)&=a_i\left(u_i-\sum_{j>1}a_j u_j\right),\\
+ \frac{dS}{d\sigma}&=1-\left(1+\frac{\eps}{L}\Phi(a)\right)S,
+ & \Phi(a)&=a^TUa.
+\end{aligned}
+\end{equation}
+These polynomial identities extend to $u_1=0$. Writing $\bar a=m^{-1}\sum_{i=2}^{n-1}a_i$, completion of the square in the blocks of Section~\ref{sec:algebra} gives
+\begin{equation}\label{eq:squares}
+ \Phi=N\sum_{i=2}^{n-1}(a_i-\bar a)^2+K(\bar a-a_n/2)^2+D_f a_n^2/4.
+\end{equation}
+Let $\psi_t$ be the flow of the backward equation $\dot a=\eps f(a)$ and put
+\[
+ E_t=\exp\left[-t-\frac{\eps}{L}\int_0^t\Phi(\psi_r(a))\,dr\right].
+\]
+Integrate the radial equation and $-E_t'$ on the graph to obtain
+\begin{equation}\label{eq:signed}
+ S(a)=\int_0^\infty E_t\,dt,\qquad
+ \Ccal(a)=\frac L\eps(1-S(a))=\int_0^\infty E_t\Phi(\psi_t(a))\,dt.
+\end{equation}
+Thus for either sign of $\eps$, closed support is equivalent to $\Ccal\ge0$. Positive directions of the scaled jet persist by the slow block, so a negative value gives a crossing. For $d<d(0)$ we have $D_f>0$ and strict support. At $d(0)$ the integral gives at least closed support; we will prove strict support there too.
+
+\subsection{A finite derivative budget}\label{sec:regularity}
+We will differentiate on fixed domains that include nonphysical points. Choose a ball containing all physical domains, the bounded test sets below and the segments from zero to those sets, with room to spare. Multiply $f$ and $\Phi$ by a smooth cutoff equal to one there and zero outside a larger ball. The extended integrals do not alter physical trajectories. At $\eps=0$ the base flow is stationary, so Taylor coefficients at the test points use only the original field.
+
+For each prescribed finite order $r$, derivatives of the extended flow in initial data and parameters up to that order are bounded on these sets by
+\[
+ C_r(1+t)^{p_r}e^{C_r|\eps|t}.
+\]
+For first derivatives this follows by variation of constants: the spatial Jacobian is $O(|\eps|)$ and parameter forcing is bounded. Each higher variational equation has the same linear part and a finite sum of products of lower derivatives with bounded coefficients. Induction gives the stated bound. Differentiation of $E_t$ adds only products and integrals of bounds of this type times $e^{-t+O(|\eps|)t}$. Hence, after decreasing the bound on $|\eps|$ depending on $r$ and $n$, dominated differentiation gives $C^r$ regularity of \eqref{eq:signed}, including the integral defining $\Ccal$ at zero parameter. We take $r=8$. We do not claim infinite differentiability for any fixed nonzero parameter.
+
+\subsection{The normalized minimum}
+Work throughout the compact window
+\begin{equation}\label{eq:window}
+ d=d(q),\qquad 0\le q\le8K_0/n^2,\qquad D_f=-q\eps^2.
+\end{equation}
+At $\eps=0$, $\Ccal=\Phi_0$ is \eqref{eq:squares} at $d=d_0$, $\eps=0$, with kernel spanned by $v=(1,\ldots,1,2)^T\in\R^{n-1}$. Outside a fixed narrow double cone about this line, $\Ccal(a)>0$ for $a\ne0$ when $|\eps|$ is small. Indeed $\Phi_0$ has a uniform quadratic lower bound there, and $\Ccal(0)=D\Ccal(0)=0$ identically. Uniform $C^2$ convergence with error $O(|\eps|)$ thus bounds the function error by $O(|\eps|)\|a\|^2$.
+
+In the cone use
+\[
+ a=\zeta(v+\eta),\qquad \sum_{i>1}\eta_i=0,\qquad
+ \zeta=\frac1n\sum_{i>1}a_i,\qquad
+ \Jcal(\zeta,\eta)=\frac{\Ccal(\zeta(v+\eta))}{\zeta^2}.
+\]
+Every physical point has $-Z\le\zeta\le1/n$ for a fixed $Z$, by boundedness and $u_1\ge0$. Enlarge the domain to this entire interval times a small closed ball for $\eta$ in the zero-sum space. The Taylor integral
+\[
+ \int_0^1(1-t)D^2\Ccal(t\zeta(v+\eta))[v+\eta,v+\eta] \,dt
+\]
+extends $\Jcal$ through $\zeta=0$ with at least six continuous derivatives. At $\eps=0$ it is $\Phi_0(\eta)$, a positive definite form on the zero-sum space. Compactness and the implicit function theorem give a unique interior minimizer $\eta_*(\zeta,q,\eps)=O(\eps)$, at least $C^5$, since the $\eta$ Hessian remains uniformly positive. A minimum on this enlarged set is only a lower bound for the physical problem. Crucially, at $\zeta=1/n$ the minimizer is feasible: $u_1=0$ and all $a_i>0$. Near $\zeta=0$ feasibility follows from $p\gg0$.
+
+Put $\eta=\eps\xi$ with $\xi$ bounded and set $B_\zeta=2/n-\zeta$. For $a=\zeta v$ at the base parameters and any slow $i$,
+\[
+ u_n-u_i=\frac{d_0(1-n\zeta)}{N_0}+\zeta=B_\zeta.
+\]
+The first variation of $\psi_t(\zeta(v+\eps\xi))$ in $\eps$ is $\zeta\xi+tf_0(\zeta v)$. Its slow contrasts are $\zeta(\xi_i-\bar\xi)$, and its slow mean minus half its last entry is $\zeta(\bar\xi-\xi_n/2-tB_\zeta)$, because the common sum in $f_i$ cancels. The two squares in \eqref{eq:squares} vanish at order zero. Thus at order two only these variations, $D_f$ and the zeroth-order weight $e^{-t}$ contribute. Using the exponential moments of orders one and two, respectively $1$ and $2$, yields
+\begin{equation}\label{eq:variance}
+\begin{aligned}
+ \frac{\Jcal(\zeta,\eps\xi)}{\eps^2}
+ &=N_0\sum_{i=2}^{n-1}(\xi_i-\bar\xi)^2\\
+ &\quad +K_0\left[(\bar\xi-\xi_n/2-B_\zeta)^2+B_\zeta^2\right]-q+O(|\eps|).
+\end{aligned}
+\end{equation}
+The extra $B_\zeta^2$ is the variance contribution. Both constant and linear Taylor coefficients vanish in $\eps$, including at $\zeta=0$ by continuity. Taylor division a second time gives a remainder uniform with first derivatives in $\zeta,\xi,q$. The quotient $\eta_*/\eps$ is at least $C^4$ by Taylor division. Stationarity identifies its limit with the unique constrained critical point of the leading expression: all slow entries are $2B_\zeta/n$ and the last is $-2mB_\zeta/n$. Consequently in $C^1$,
+\begin{equation}\label{eq:minimum}
+ \Mcal(\zeta,q,\eps)=\frac{\Jcal(\zeta,\eta_*)}{\eps^2}
+ =K_0(2/n-\zeta)^2-q+O(|\eps|).
+\end{equation}
+
+Both $\partial_\zeta\Mcal$ and $\partial_q\Mcal$ are uniformly negative since $2/n-\zeta\ge1/n$. The minimum over $\zeta$ occurs at the feasible endpoint $1/n$. It is the \emph{sign of the normalized minimum} that decides support: we are not minimizing the unscaled height. The endpoints in \eqref{eq:window} bracket a unique zero of $\Mcal(1/n,q,\eps)$ at $q_g=K_0/n^2+O(|\eps|)$. Below it support is strict off $p$, including at $q=0$. At equality strict convexity in $\eta$ and strict monotonicity in $\zeta$ give exactly one other contact. Above it the wrong-side facet sign persists into the relative interior.
+
+\subsection{The jet and the two displacements}
+At $\zeta=0$ the quotient $\Jcal$ evaluates the quadratic term of $\Ccal$ in the indicated direction. Since $G(u)=1/S(a)$, its sign is the sign of the scaled gauge jet. The same minimization now gives the unique zero $q_\ell=4K_0/n^2+O(|\eps|)$, equivalently $D_s=0$ by \eqref{eq:jets}--\eqref{eq:det}. Indeed
+\[
+ \frac{D_s}{\eps^2 W_2^2}=-q+\frac{Kd^2}{W_2^2}\longrightarrow -q+\frac{4K_0}{n^2}.
+\]
+At equality the positive complementary block leaves one null direction. The strict decrease in $\zeta$ in \eqref{eq:minimum} gives negative values for arbitrarily small positive $\zeta$ on the minimizing curve, hence arbitrarily close to $p$. Positive directions remain. This proves local crossing already at degeneracy, rather than inferring it from semidefiniteness.
+
+Above the window, $\partial_d(D_s/W_2^2)=-m+O(|\eps|)<0$ on the entire fixed interval, so the jet stays indefinite and gives crossing. Below $d(0)$ use $D_f>0$ and \eqref{eq:det}. These arguments leave no gap in the interval. Since
+\[
+ d(q)-d(0)=\frac{q\eps^2}{m+4\eps},
+\]
+the two displacements have the claimed ratio. This proves parts 2 and 3 of Theorem~B. As $K_0/n^2<q_*<4K_0/n^2$, it also proves Theorem~A using the face and equilibrium results of Section~\ref{sec:algebra}.
+
+For $q_g<q\le q_\ell$ a wrong-side point necessarily lies in the cone and has $\zeta>0$ by monotonicity and the value at zero. Hence every $a_i>0$ and no other facet can contain such a point. This does not mean that one fixed interior ray detects the entire window. On \eqref{eq:ray} (with scalar slow displacement as there), $\zeta\to1/(10n)$ and $(\bar a-a_n/2)/(\eps\zeta)\to19/(10n)$ in the present coordinates, with zero slow contrasts. Thus for fixed $q$ in \eqref{eq:window}, by \eqref{eq:variance} and $H=-\eps\Ccal/L$,
+\begin{equation}\label{eq:limit}
+ \lim_{\eps\to0}\frac{H}{\eps^3}
+ =\frac{q-K_0(19/(10n))^2}{100n^2N_0}.
+\end{equation}
+At $q=q_*$ this is $14(n-1)(n-2)/(2500n^6)>0$; at $q=8(n-1)/n^2$ it is negative although the facet crosses.
+
+\subsection{A single-ray test}
+For $0\le q\le8K_0/n^2$ and sufficiently small $0<|\eps|$ at fixed $n$, consider the point in the tangent section
+\begin{equation}\label{eq:one}
+ a_n=c=\frac{2}{n+\eps\sqrt{mq/(2+d)}},\qquad
+ a_i=(1-c)/m\quad(2\le i<n).
+\end{equation}
+Closed support is equivalent to $\Ccal\ge0$ at this point, and strict support to $\Ccal>0$ there. This requires a graph evaluation, not merely an algebraic test.
+
+Indeed the unique extra contact at $q_g$ is fixed by permutations of the slow indices. Along the invariant facet the height is stationary there. Since $S=1$, equation \eqref{eq:angular} gives $\Phi=0$, or
+\[
+ (2+d)(2-nc)^2=mq\eps^2c^2.
+\]
+At contact $(\bar a-a_n/2)/(\eps\zeta)\to1/n$ by \eqref{eq:variance}. This selects the branch in \eqref{eq:one}, with $\eps$ rather than $|\eps|$. Conversely on this branch the quotient tends to $\sqrt{q/K_0}$. Substitution in \eqref{eq:variance} gives $2K_0/n^2-2\sqrt{K_0q}/n+O(|\eps|)$ uniformly in $C^1$ in $\sqrt q$, including zero. The scaled value therefore decreases strictly, and its zero is the known contact. This proves both equivalences.
+
+\section{Where global shape first fails}\label{sec:shape}
+
+On the affine section of Section~\ref{sec:support} set
+\[
+ T(a)=\frac L\eps(G(u)-1)=\frac{\Ccal(a)}{1-\eps\Ccal(a)/L}.
+\]
+At fixed $d$, expansion in spatial $C^3$ gives
+\begin{equation}\label{eq:expansion}
+ T(a)=\Phi(a)+\eps D\Phi_{d,0}(a)f_{d,0}(a)+O(\eps^2).
+\end{equation}
+The first term retains its parameters; subscripts freeze only $\eps$. Indeed the trajectory variation is $tf_{d,0}$, and differentiating the exponential weight in \eqref{eq:signed} contributes $-\eps\Phi_{d,0}^2/N$ to the expansion of $\Ccal$. This cancels with the reciprocal correction. The $C^8$ bound of Section~\ref{sec:regularity} suffices. The sign of $D^2T$ tests the expected transverse curvature.
+
+\subsection{Localization at a vertex}
+Fix a complement of $\R v$ in $\R^{n-1}$. Let $P$ be the minimum of $\tfrac12 D^2T(a)[v+w,v+w]$ over $w$ in that complement. It is the scalar Schur complement of a uniformly positive block, because at $(d_0,0)$ the kernel is exactly $\R v$. The mixed block vanishes there, so the Schur correction starts at second order. For $d=d_0+\lambda\eps$ with $\lambda$ bounded,
+\begin{equation}\label{eq:schur}
+ P=\eps\left[-m\lambda-4d_0+2K_0(\bar a-a_n/2)\right]+O(\eps^2).
+\end{equation}
+To verify this, first $\Phi(v)=D_f$. At the base parameters $D\Phi_0(a+tv)$ is constant in $t$. Also $\partial_v u_i=2/n$ for slow indices, $\partial_v u_n=-1+2/n$, and $\sum_{i>1}v_i\partial_v u_i=0$. Thus in $f_0(a+tv)$ the coefficient of $t^2$ is $(v_i\partial_v u_i)_{i>1}$ modulo a multiple of $v$. Its slow contrasts vanish and its slow mean minus half its last entry is one. Pairing it with $D\Phi_0(a)$ gives the last term of \eqref{eq:schur}.
+
+Use the fixed simplex $y\in\Delta$, $u=y/(h^Ty)$, to \emph{evaluate} $P$, not to take the Hessian. The remainder in \eqref{eq:schur} is uniform in $C^1(y)$. To leading order $a_i=y_i-k_i y_1$ at $d_0$. The affine functional $\bar a-a_n/2$ takes the respective values
+\[
+ -1/2,\qquad 1/m,\qquad (d_0-1)/2
+\]
+at the last, slow and first vertices. Its minimum and maximum are unique. In the signed leading expression every derivative in a direction from the minimizing vertex to another vertex is strictly positive, everywhere. Uniform first derivative control preserves the signs, including on convex combinations of those directions. Integrating from the minimizing vertex to any other point proves that the \emph{exact} minimum is at vertex $n$ for $\eps>0$ and vertex $1$ for $\eps<0$ throughout the bounded $\lambda$ window.
+
+At the base point $\partial_d P=-m$ uniformly in $y$ by \eqref{eq:squares}; the mixed block vanishes and the base value is spatially constant. This derivative stays strictly negative on a small fixed neighborhood. Two bounded $\lambda$ values on opposite sides of the leading root bracket a zero, and the strict monotonicity in $d$ excludes any other zero of the minimum in that neighborhood. We obtain
+\begin{equation}\label{eq:shape}
+ \dsh=d_0+\eps
+ \begin{cases}
+ -4d_0/m-(2+d_0),&\eps>0,\\
+ -4d_0/m+(2+d_0)(d_0-1),&\eps<0
+ \end{cases}
+ +O(\eps^2).
+\end{equation}
+This is strictly below $d(0)=d_0-4d_0\eps/m+O(\eps^2)$ for either sign. At equality only the indicated vertex ray degenerates, so Lemma~\ref{lem:chord} still gives strict shape. Above equality a negative direction persists at interior points by continuity, while the complementary block stays positive. An indefinite interior jet produces surface points on both sides of its tangent plane by the local expansion in Section~\ref{sec:transport}; the same argument there applies at any interior point with its own tangent plane. Thus neither global chord sign is possible. This completes Theorem~B.
+
+\subsection{Exact shape polynomial}
+The threshold also has an algebraic description. With $P_0=1+\eps$, $U_0=1+2\eps$, $V_0=1+3\eps$ and $C_0=1-d\eps$, it is the unique nearby zero of
+\begin{equation}\label{eq:polynomial}
+ \begin{cases}
+ 4(m+U_0)P_0C_0-m(2+d), &\eps>0,\\
+ 4(m+U_0)P_0(V_0+d\eps)^2-m(2+d)V_0(V_0+2d\eps), &\eps<0.
+ \end{cases}
+\end{equation}
+For the calculation take the minimizing vertex $r$ and ratios $y_i=x_i/x_r$ for $i\ne r$. Put $c_i=A_{ri}$ and $\lambda_i=P_0-A_{ir}$. In time $x_r\,dt$,
+\[
+ y_i'=y_i\left(\lambda_i+\sum_{j\ne r}(c_j-A_{ij})y_j\right),
+ \qquad G'=G(P_0+c^Ty-G)
+\]
+for the gauge on the section $x_r=1$. Matching the constant, linear and quadratic coefficients gives $P_0$, $g_i=P_0c_i/(P_0+\lambda_i)$ and
+\[
+ E_{ij}=\frac{g_i(A_{ij}-g_j)+g_j(A_{ji}-g_i)}{2(P_0+\lambda_i+\lambda_j)}.
+\]
+Scale each entry of $E$ by $P_0/(\eps g_i g_j)$. The slow block is $(U_0I+\one\one^T)/V_0$. The cross entry per slow coordinate and the diagonal of the other exceptional index are, respectively,
+\[
+ \begin{cases}
+ (2+d)/(2C_0V_0),\quad P_0(2+d)/(C_0V_0),& r=n,\\
+ (2+d)/(2(V_0+d\eps)),\quad P_0(2+d)/(V_0+2d\eps),& r=1.
+ \end{cases}
+\]
+Restrict to equal slow entries and the exceptional index. The first diagonal is $m(m+U_0)/V_0$; the determinant is \eqref{eq:polynomial} times $K/4$ divided, respectively, by $C_0^2V_0^2$ or $V_0(V_0+2d\eps)(V_0+d\eps)^2$. All denominators are positive. Both polynomials reduce at zero parameter to $2n-md$ and are positive on the definite side. Direct vertex calculations give a negative determinant in each finite row. A negative direction at a vertex need not point into the simplex; the sign persists at nearby interior points.
+
+\section{An explicit construction with axial crossing}\label{sec:axial}
+
+If the crossing need not escape every boundary-equilibrium test, it is enough to align a weak direction with an axis and couple it to a strongly curved direction. The normal and a wrong-side point then have elementary formulas.
+
+\begin{axial}[An effective range in every dimension]
+For $n\ge3$ and $0<|\eps|\le1/(1000n^5)$ put
+\begin{equation}\label{eq:axial}
+\begin{gathered}
+ v=(1,\ldots,1,-(n-1))^T,\qquad w=e_1-e_2,\qquad P_v=\frac{vv^T}{n(n-1)},\\
+ P=I-J/n-P_v,\qquad r=6\eps^2,\qquad B=2P-rP_v+2(wv^T-vw^T).
+\end{gathered}
+\end{equation}
+Then \eqref{eq:lv} has unique positive equilibrium $p=\one/n$ and normal $h=\one$. Every positive-dimensional proper face and a neighborhood of $p$ have the strict transverse curvature of orientation $s$, yet the relative interior of $\Sigma$ meets both sides of $T_p\Sigma$. The last axial equilibrium has $sH>0$.
+\end{axial}
+\begin{proof}
+Both row and column sums of $B$ vanish, giving $Ap=\one$ and the stated normalized Perron normal. Since $P$ and $P_v$ are orthogonal projections, $M\le2+r+4(n-1)\le4n$ and $\delta<1/100$. If $z\perp\one$ misses coordinate $j$, it is perpendicular to $e_j-\one/n$. Projecting $v/\|v\|_2$ in $\one^\perp$ onto this hyperplane leaves squared norm $1-v_j^2/(n-1)^2$. Consequently
+\[
+ Q(z)=2\|Pz\|_2^2-r\|P_vz\|_2^2\ge\left(\frac{2}{(n-1)^2}-r\right)\|z\|_2^2.
+\]
+The coefficient exceeds $1/n^2$, whereas $40n|\eps|(4n)^2\le0.64/n^2$. This proves strict face curvature by Lemma~\ref{lem:estimate}.
+
+In the orthonormal basis along $w,v$, the action of $B$ on their span is
+\[
+ D_2=\begin{pmatrix}2&b\\-b&-r\end{pmatrix},\qquad b=2\sqrt{2n(n-1)}.
+\]
+On its orthogonal complement in $\one^\perp$ it is $2I$, with no coupling. Since $b^2-2r>0$ and $A\one=n\one$, $A$ is invertible. Put $\rho=\eps/n$ and $Z=I/2-\rho D_2$. In \eqref{eq:tensor} the tangent matrix on this plane is $-\rho D_2$, and the forcing divided by $\eps$ is $F=\diag(2,-r)$. The scaled quadratic coefficient $Y=C/\eps$ on the plane thus satisfies
+\begin{equation}\label{eq:axdet}
+ Z^TY+YZ=F,\qquad
+ 4\det Z\det Y=-2r+\frac{\rho^2 b^2(2-r)^2}{(1-\rho(2-r))^2}.
+\end{equation}
+For the determinant identity, Cayley--Hamilton gives $Z^TF-FZ=(\tr Z)(Z^TY-YZ)$. Expanding $\det(2Z^TY)$ as the determinant of a symmetric plus a skew matrix gives $\det F+[(Z^TY-YZ)_{12}]^2$. Here $\sym Z$ and the complementary scalar $1/2-2\rho$ are positive definite, so the Sylvester equations have unique solutions and the mixed blocks vanish.
+
+The right side in \eqref{eq:axdet} is positive: $\rho^2b^2\ge(16/3)\eps^2$ and $(2-r)/(1-\rho(2-r))>19/10$, whereas $2r=12\eps^2$. Hence $\det Y>0$. Since $\tr F=2-r=2\tr((\sym Z)Y)>0$, negative definiteness is impossible. The complementary scaled coefficient is $2I/(1-4\rho)>0$. This proves the local sign. Finally $A_{nn}=1-\eps r(n-1)/n$, so $H(e_n/A_{nn})=1/A_{nn}-1$ has sign $s$, while near $p$ off the equilibrium the sign is $-s$. The axial sign persists at points of full support by continuity.
+\end{proof}
+
+\subsection{Cyclic dominance in three dimensions}
+For $n=3$ the perturbation in \eqref{eq:axial} is
+\[
+ B=\begin{pmatrix}1&3&-4\\-5&1&4\\4&-4&0\end{pmatrix}
+ -\eps^2(1,1,-2)^T(1,1,-2).
+\]
+In this dimension the larger interval $0<|\eps|\le10^{-4}$ works separately. Indeed $M<6$, and on the three edge differences $Q$ equals $4,1-9\eps^2,1-9\eps^2$. Each satisfies $2Q>320|\eps|M^2$, the directional test from \eqref{eq:error}, and all the bounds in \eqref{eq:axdet} remain valid.
+
+For resident $j$, the invasion rate of species $i$ is $(A_{jj}-A_{ij})/A_{jj}$. In resident order $1,2,3$, the numerators divided by $\eps$ for the successors in $1\to2\to3\to1$ and for their respective predecessors are
+\[
+ (6,5-3\eps^2,4-6\eps^2),\qquad (-3-3\eps^2,-2,-4-6\eps^2).
+\]
+Every successor beats its predecessor for positive $\eps$; the cycle reverses for negative $\eps$. On each open edge both coefficients in the derivative of the winner's log ratio to the loser are positive. The radius on the graph is bounded below, so the ratio runs from zero to infinity. Thus each edge connects the two axial equilibria.
+
+These are the cyclic signs of Zeeman class~27 \cite{Z93}; see \cite[Remark~2.2 and Table~A.1, row~27]{JN}, where $\gamma_{ij}$ tests invasion of resident $i$ by $j$. In contrast, in the three-dimensional shear all six axial signs equal $s$. At every two-species equilibrium the missing growth has sign $s$, with numerator $\eps$ or $(1+d)\eps$ over the positive support denominator. The two-species determinant has sign $s$ too, so its negative times the missing growth is negative. These are rows 33 for $\eps>0$ and 32 for $\eps<0$ in the same table. The comparison concerns boundary configurations, not counts of periodic orbits.
+
+\section{Comparison with Baigent's three-species family}\label{sec:baigent}
+
+Baigent \cite{B} studied evolving tangent planes, second fundamental forms and curvature at fixed points. The internal references to that work in this section are specifically to the author manuscript \texttt{NSRev.pdf}. We first exhibit the extent of the overlap in examples, then compare the local quadratic tests.
+
+\subsection{Two tunings of Example 5}
+Section~7.5, Example~5, p.~24 of that text gives the family
+\begin{equation}\label{eq:five}
+ A=\begin{pmatrix}1&\alpha&\beta\\ \beta&1&\alpha\\ \beta&\alpha&1\end{pmatrix},
+ \qquad \alpha=1-t,\qquad \beta=1-kt.
+\end{equation}
+The parametrization by $k,t$ specifies our choices within the family. In both choices $(\alpha-1)(1-\beta)=-kt^2<0$; the numerical suggestion there for the opposite sign is not a proof of either example. Subtract the second and third equilibrium equations and then the first and second to get the unique $p=\one/[3-(1+k)t]$. Take $\eps=t$ in \eqref{eq:lv}; then $M=k$ and $Q$ on the differences $e_1-e_2,e_1-e_3,e_2-e_3$ takes the values $1+k,2k,2$.
+
+\paragraph{An elementary saddle.}
+Take $k=20$ and $t=\pm10^{-6}$. On the sum-zero vector $(-1,4,-3)$ the value of $Q$ is $-12$. After division by $|t|$, the errors in \eqref{eq:error} are at most $0.128$ on the edge differences and $2.048$ on the last vector, against leading magnitudes at least $4$ and $24$, respectively. All edges are strict while the interior jet is indefinite even at $p$. The height expansion of Section~\ref{sec:transport} gives both height signs arbitrarily near $p$. Thus the two original questions alone have a short answer within the older family.
+
+\paragraph{Definite local curvature and a crossing missed by the equilibria.}
+Now set
+\begin{equation}\label{eq:strong}
+ k=2716/195,\qquad t=1/20000\quad\text{or}\quad t=-1/20000.
+\end{equation}
+The leading sum-zero form in the basis $e_1-e_3,e_2-e_3$ has diagonals $2k,2$ and off-diagonal $(k+1)/2$. Its determinant is $-(k^2-14k+1)/4$. The choice of $k$ is near the larger root, but a leading-order sign does not suffice. The edge errors divided by $|t|$ are bounded by $320|t|k^2<3.104<4$, giving strict curvature on every edge. For the local and global tests the following are exact rational inequalities for \emph{both} specializations:
+\begin{gather*}
+ \det(F_*/t)<0,\qquad (C/t)_{11}>66/100,\qquad
+ \frac{\det(C/t)}{(C/t)_{11}}>3/10^7,\\
+ -H(x_I)/t>16/100\qquad\text{for all six nonempty proper supports }I.
+\end{gather*}
+Here $x_I$ is the positive relative equilibrium on $I$. To make the arithmetic explicit, solve $h^TD=h^T$, $h^Tp=1$ using the last two columns of the eigenvector equation and the normalization. Use $V=(e_2-h_2p,e_3-h_3p)$ and solve $-DV=VM_T$. If
+\[
+ M_T=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad Y=C/t,
+\]
+the system for $(Y_{11},Y_{12},Y_{22})^T$ has matrix and right side
+\[
+ \begin{pmatrix}1+2a&2c&0\\b&1+a+d&c\\0&2b&1+2d\end{pmatrix},\qquad
+ \frac1t\begin{pmatrix}(F_*)_{11}\\(F_*)_{12}\\(F_*)_{22}\end{pmatrix}.
+\]
+Elimination gives the displayed pivot bounds; on each support solve $A_{II}(x_I)_I=\one$ and substitute into $H$. Finally at $y=(56,209,0)^T/265$ the error in \eqref{eq:bernstein} is below $2\cdot10^{-27}$, and
+\[
+ 10^{17}\sgn(t)H(R(y)y)\in
+ \begin{cases}(2587,2588),&t>0,\\(2952,2953),&t<0.\end{cases}
+\]
+Thus the facet $x_3=0$ crosses despite every nonzero boundary equilibrium being strictly on the predicted side. Continuity and local definiteness give both signs in the full interior. Up to a permutation of coordinates this realizes all the geometric conclusions of Theorem~A in dimension three. We attribute the matrix family, not these parameter choices or deductions, to Baigent. This calculation does not establish the higher-dimensional separation in Theorem~B.
+
+\subsection{A distinction at a stationary point}
+There is an apparent conflict with the third bullet of Theorem~5 on p.~17 of the author text \cite{B}. It infers a local saddle from opposite signs of the eigenvalues of its matrix (18), assuming coexistence and $C^2$ regularity near the equilibrium. Both hypotheses hold in our three-species shear rows. Normalize the axes by $x'=(1+\eps)x$, so $A'=A/(1+\eps)$ and $h'=h/(1+\eps)$. The cyclic lists in (13) of that text are $(-(1+d),-1,-1)$ and $(1,1,1)$ times $\eps/(1+\eps)$. Put $v_i=1/h_i$. Apart from a common nonzero factor, (18) there reduces to
+\[
+ \begin{pmatrix}
+ -2(v_1+v_2)&2v_2-dv_1\\2v_2-dv_1&-2(v_2+v_3)
+ \end{pmatrix}.
+\]
+In the original tangent basis $(v_1,-v_2,0)^T,(0,v_2,-v_3)^T$, the $J$ contribution drops out, and the displayed matrix is exactly $-2/\eps$ times $F_*$. Its determinant is negative in both three-dimensional shear rows. Yet \eqref{eq:jets} and \eqref{eq:det} give a definite surface jet in both. Changing the orientation of the normal cannot reconcile a saddle with a definite form.
+
+The distinction is that a stationary base point does not freeze transported tangent vectors. The two terms $M_T^TC+CM_T$ in \eqref{eq:tensor} are required even there. The instantaneous quadratic form and the surface jet need not have the same inertia. This comparison concerns only the specified author text; we make no claim that the corresponding statement is identical in the journal article, nor any inference about a stability corollary.
+
+\section*{Verification and data availability}
+All finite inputs and bounds are given in the text. The accompanying \texttt{verify.py} implements the rational inequalities using integer and fraction arithmetic. It differentiates the actual barrier polynomials, constructs the facet approximation independently by iterating $P\mapsto1-\eps\mathcal TP$ seven times from one, and compares with the whole-section enclosures. No trajectory samples or external certificate files enter the argument. The computations certify finite data; the fixed-dimension analysis and its quantifiers are proved separately.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\pdfbookmark[1]{References}{bibliography}
+\begin{thebibliography}{ZZ03}
+\bibitem[B12]{Bplanar}
+S.~Baigent, Convexity-preserving flows of totally competitive planar Lotka--Volterra equations and the geometry of the carrying simplex, \emph{Proc. Edinb. Math. Soc.} \textbf{55} (2012), 53--63. \doi{10.1017/S0013091510000684}.
+
+\bibitem[B13]{B}
+S.~Baigent, Geometry of carrying simplices of 3-species competitive Lotka--Volterra systems, \emph{Nonlinearity} \textbf{26} (2013), 1001--1029. \doi{10.1088/0951-7715/26/4/1001}. Internal references are to the \href{https://www.homepages.ucl.ac.uk/~ucess29/resources/preprints/NSRev.pdf}{author manuscript \texttt{NSRev.pdf}}, pp.~11--12, 17, 24.
+
+\bibitem[BC]{BC}
+S.~Baigent and A.~Ching, Balance simplices of 3-species May--Leonard systems, \emph{J. Biol. Dyn.} \textbf{14} (2020), 187--199. \doi{10.1080/17513758.2020.1736656}.
+
+\bibitem[H]{H}
+M.~W.~Hirsch, Systems of differential equations which are competitive or cooperative: III. Competing species, \emph{Nonlinearity} \textbf{1} (1988), 51--71. \doi{10.1088/0951-7715/1/1/003}.
+
+\bibitem[JN]{JN}
+J.~Jiang and L.~Niu, On the validity of Zeeman's classification for three dimensional competitive differential equations with linearly determined nullclines, \emph{J. Differential Equations} \textbf{263} (2017), 7753--7781. \doi{10.1016/j.jde.2017.08.022}.
+
+\bibitem[T]{Tineo}
+A.~Tineo, On the convexity of the carrying simplex of planar Lotka--Volterra competitive systems, \emph{Appl. Math. Comput.} \textbf{123} (2001), 93--108. \doi{10.1016/S0096-3003(00)00063-1}.
+
+\bibitem[ZZ94]{ZZ94}
+E.~C.~Zeeman and M.~L.~Zeeman, On the convexity of carrying simplices in competitive Lotka--Volterra systems, in \emph{Differential Equations, Dynamical Systems, and Control Science}, Lecture Notes in Pure and Appl. Math. \textbf{152} (1994), 353--364.
+
+\bibitem[ZZ02]{ZZ02}
+E.~C.~Zeeman and M.~L.~Zeeman, An $n$-dimensional competitive Lotka--Volterra system is generically determined by the edges of its carrying simplex, \emph{Nonlinearity} \textbf{15} (2002), 2019--2032. \doi{10.1088/0951-7715/15/6/312}.
+
+\bibitem[ZZ03]{ZZ}
+E.~C.~Zeeman and M.~L.~Zeeman, From local to global behavior in competitive Lotka--Volterra systems, \emph{Trans. Amer. Math. Soc.} \textbf{355} (2003), 713--734. \doi{10.1090/S0002-9947-02-03103-3}.
+
+\bibitem[Z93]{Z93}
+M.~L.~Zeeman, Hopf bifurcations in competitive three-dimensional Lotka--Volterra systems, \emph{Dyn. Stab. Syst.} \textbf{8} (1993), 189--216. \doi{10.1080/02681119308806158}.
+\end{thebibliography}
+\end{document}

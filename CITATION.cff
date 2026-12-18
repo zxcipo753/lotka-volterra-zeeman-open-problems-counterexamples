@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript below when using these results or the accompanying certificates."
+type: software
+title: "Bio2: Exact certificates for competitive Lotka–Volterra carrying simplices"
+version: "v1.0.0"
+date-released: "2026-12-18"
+authors: &authors
+  - given-names: Peiwei
+    family-names: Wu
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+    # affiliations: []
+  - &corresponding
+    given-names: Qian
+    family-names: Peng
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    # affiliations: []
+contact:
+  - *corresponding
+preferred-citation:
+  type: unpublished
+  title: "Three geometric thresholds for competitive Lotka–Volterra carrying simplices: Counterexamples to Questions 4.6 and 4.7 of Zeeman and Zeeman"
+  authors: *authors
+  year: 2026
+  version: "v1.0.0"
+  date-released: "2026-12-18"
+keywords:
+  - competitive Lotka–Volterra systems
+  - carrying simplex
+  - curvature
+  - tangent support
+  - exact rational certificates
